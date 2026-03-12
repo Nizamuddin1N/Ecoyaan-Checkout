@@ -2,6 +2,12 @@ import '../styles/globals.css';
 import Head from 'next/head';
 import { CheckoutProvider } from '../context/CheckoutContext';
 
+const FALLBACK_CART = {
+  cartItems: [],
+  shipping_fee: 50,
+  discount_applied: 0,
+};
+
 export default function App({ Component, pageProps }) {
   const { cartData, ...rest } = pageProps;
 
@@ -18,7 +24,7 @@ export default function App({ Component, pageProps }) {
           rel="stylesheet"
         />
       </Head>
-      <CheckoutProvider initialCart={cartData}>
+      <CheckoutProvider initialCart={cartData || FALLBACK_CART}>
         <Component {...rest} />
       </CheckoutProvider>
     </>

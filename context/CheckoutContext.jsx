@@ -2,8 +2,14 @@ import { createContext, useContext, useState } from 'react';
 
 const CheckoutContext = createContext(null);
 
+const FALLBACK_CART = {
+  cartItems: [],
+  shipping_fee: 50,
+  discount_applied: 0,
+};
+
 export function CheckoutProvider({ children, initialCart }) {
-  const [cart, setCart] = useState(initialCart);
+  const [cart, setCart] = useState(initialCart || FALLBACK_CART);
   const [shippingAddress, setShippingAddress] = useState(null);
   const [step, setStep] = useState(1);
 
