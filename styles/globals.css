@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+:root {
+  --color-forest: #2d7d2d;
+  --color-earth: #8c6a32;
+  --color-cream: #fdf9f3;
+  --color-sage: #8fac8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: #1a1a1a;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Step indicator */
+.step-line {
+  height: 1px;
+  background: linear-gradient(to right, var(--color-forest), var(--color-sage));
+}
+
+/* Subtle texture overlay */
+.texture-bg::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.delay-400 { animation-delay: 0.4s; opacity: 0; }
+
+/* Custom inputs */
+.eco-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #c5b8a8;
+  padding: 8px 0;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.eco-input:focus {
+  border-bottom-color: var(--color-forest);
+}
+
+.eco-input.error {
+  border-bottom-color: #c0392b;
+}
+
+.eco-input::placeholder {
+  color: #b0a090;
+}
+
+/* Button */
+.eco-btn {
+  background: var(--color-forest);
+  color: #fdf9f3;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 40px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.eco-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.eco-btn:hover::after {
+  transform: translateX(0);
+}
+
+.eco-btn:active {
+  transform: scale(0.98);
+}
+
+.eco-btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-forest);
+  color: var(--color-forest);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 13px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.eco-btn-outline:hover {
+  background: var(--color-forest);
+  color: #fdf9f3;
+}
+
+/* Card */
+.eco-card {
+  background: white;
+  border: 1px solid #e8e0d5;
+}
+
+/* Divider */
+.eco-divider {
+  border: none;
+  border-top: 1px solid #e8e0d5;
+  margin: 20px 0;
+}
+
+/* Label */
+.eco-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c7a6a;
+  font-weight: 400;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Success animation */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes circleDraw {
+  from { stroke-dashoffset: 300; }
+  to { stroke-dashoffset: 0; }
+}
+
+.check-circle {
+  stroke-dasharray: 300;
+  animation: circleDraw 0.6s ease forwards;
+}
+
+.check-mark {
+  stroke-dasharray: 100;
+  animation: checkDraw 0.4s ease 0.5s forwards;
+  stroke-dashoffset: 100;
+}
