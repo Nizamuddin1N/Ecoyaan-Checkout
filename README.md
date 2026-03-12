@@ -3,7 +3,7 @@
 A production-grade, multi-step checkout flow built with Next.js, Tailwind CSS, and React Context API.
 
 ## Live Demo
-🔗 [https://ecoyaan-checkout.vercel.app](https://ecoyaan-checkout.vercel.app)
+🔗 [https://ecoyaan-checkout-flame.vercel.app](https://ecoyaan-checkout-flame.vercel.app)
 
 ## Features
 - ✅ Server-Side Rendering via `getServerSideProps` fetching from a local mock API
@@ -70,7 +70,3 @@ npm run dev
 ```
 
 No `.env` file needed — all data comes from the local mock API.
-
-## Deploy to Vercel
-
-See deployment instructions below.
